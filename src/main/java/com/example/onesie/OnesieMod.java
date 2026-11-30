@@ -4,6 +4,7 @@ import com.example.onesie.entity.CrystalEntity;
 import com.example.onesie.entity.LilyEntity;
 import com.example.onesie.entity.OmzEntity;
 import com.example.onesie.entity.RoxyEntity;
+import com.example.onesie.network.ModNetwork;
 import com.example.onesie.registry.ModEntities;
 import com.example.onesie.registry.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -19,6 +20,7 @@ public class OnesieMod {
 
     public OnesieMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModNetwork.register();
         ModEntities.ENTITIES.register(bus);
         ModItems.ITEMS.register(bus);
         bus.addListener(this::onAttributes);

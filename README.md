@@ -25,6 +25,19 @@ Requer JDK 17.
 Todas herdam de `BrawlerEntity` e usam o mesmo `BrawlerRenderer`; o que muda é só o `.bin`, a textura e os atributos
 (`<Nome>Entity.createAttributes()`).
 
+## Morph
+Transforma o jogador visualmente em uma das entidades, com as mesmas animações (idle / walk / run; golpe ao balançar o braço).
+| Comando | O que faz |
+|---|---|
+| `/morph <omz\|crystal\|lily\|roxy>` | morpha você mesmo (qualquer jogador) |
+| `/morph <entidade> <jogadores>` | morpha outros (precisa de permissão 2: op/cheats) |
+| `/unmorph [jogadores]` | desfaz |
+
+O morph fica salvo no jogador (sobrevive a morte, relogar e reiniciar) e é sincronizado para todos por pacote
+(`MorphSyncPacket`). Limitações (é um sistema simples): é só visual — hitbox, altura dos olhos e velocidade continuam
+os do jogador; a etiqueta de nome do jogador não é desenhada; o modelo usa a escala 1.0 (1,8 blocos) para casar com a
+hitbox (`MORPH_SCALE` em `MorphClientEvents`). Em primeira pessoa o braço some.
+
 ## Comportamento
 - Parado/vagando: **idle** · andando: **walk** · rápido (perseguindo): **run**
 - Ataque: **Punch_Combo_1** (44 ticks); o dano sai nos ticks 13 e 27 (golpes dos frames 19 e 40).

@@ -41,6 +41,27 @@ public final class OnesieClient {
 
     private OnesieClient() {}
 
+    /** Modelo e textura pelo ID do morph (omz, crystal, lily, roxy); {@code null} se desconhecido. */
+    public static SkinnedModelData getModel(String id) {
+        return switch (id) {
+            case "omz" -> omzModel;
+            case "crystal" -> crystalModel;
+            case "lily" -> lilyModel;
+            case "roxy" -> roxyModel;
+            default -> null;
+        };
+    }
+
+    public static ResourceLocation getTexture(String id) {
+        return switch (id) {
+            case "omz" -> OMZ_TEXTURE;
+            case "crystal" -> CRYSTAL_TEXTURE;
+            case "lily" -> LILY_TEXTURE;
+            case "roxy" -> ROXY_TEXTURE;
+            default -> null;
+        };
+    }
+
     public static SkinnedModelData getOmzModel() { return omzModel; }
     public static SkinnedModelData getCrystalModel() { return crystalModel; }
     public static SkinnedModelData getLilyModel() { return lilyModel; }
