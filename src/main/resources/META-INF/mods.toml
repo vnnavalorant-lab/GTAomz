@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="onesie"
+version="1.0.0"
+displayName="Omz, Crystal, Lily e Roxy"
+description='''Mobs Omz, Crystal, Lily e Roxy com modelo 3D esqueletal (Mixamo/Meshy) e animacoes idle, walk, run e attack.'''
+
+[[dependencies.onesie]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.onesie]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
