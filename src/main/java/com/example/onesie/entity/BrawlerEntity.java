@@ -22,6 +22,8 @@ import net.minecraft.world.level.Level;
 
 /** Mob corpo a corpo com combo de soco (clipe Punch_Combo_1) e malha esqueletal; base de Omz, Crystal, Lily e Roxy. */
 public abstract class BrawlerEntity extends Monster {
+    /** Escala de todos os mobs em relação ao modelo base de 1,8 blocos (hitbox, render, alcance e passada). */
+    public static final float SCALE = 1.5F;
     /** Duração do combo em ticks (clipe Punch_Combo_1 = 2,2 s = 44 ticks). */
     public static final int ATTACK_LENGTH = 44;
     /** Tick (desde o início do ataque) em que cada soco acerta: frames 19 e 40 do clipe a 30 fps. */
@@ -121,7 +123,7 @@ public abstract class BrawlerEntity extends Monster {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 1.62F;
+        return 1.62F * SCALE;
     }
 
     @Override

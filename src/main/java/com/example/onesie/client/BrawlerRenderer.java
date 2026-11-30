@@ -31,7 +31,7 @@ public class BrawlerRenderer<T extends BrawlerEntity> extends EntityRenderer<T> 
         super(context);
         this.texture = texture;
         this.modelSupplier = modelSupplier;
-        this.shadowRadius = 0.45F;
+        this.shadowRadius = 0.45F * BrawlerEntity.SCALE;
     }
 
     @Override
@@ -50,6 +50,7 @@ public class BrawlerRenderer<T extends BrawlerEntity> extends EntityRenderer<T> 
                 // o modelo olha para +Z (sul) com yaw 0, igual às entidades do jogo
                 float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
                 poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
+                poseStack.scale(BrawlerEntity.SCALE, BrawlerEntity.SCALE, BrawlerEntity.SCALE);
                 if (entity.deathTime > 0) {
                     float fall = (entity.deathTime + partialTick - 1.0F) / 20.0F * 1.6F;
                     fall = Mth.sqrt(Math.min(fall, 1.0F));
@@ -80,7 +81,7 @@ public class BrawlerRenderer<T extends BrawlerEntity> extends EntityRenderer<T> 
             SkinnedModelData.Anim a = m.anim(speed > WALK_RUN_SPLIT ? "run" : "walk");
             if (a != null && a.stride > 0.0F) {
                 float dist = Mth.lerp(pt, e.animDistO, e.animDist);
-                float cycles = dist / a.stride; // fase do ciclo pela distância andada => pés não deslizam
+                float cycles = dist / (a.stride * BrawlerEntity.SCALE); // fase do ciclo pela distância andada => pés não deslizam
                 m.sample(a, (cycles - (float) Math.floor(cycles)) * (a.frames - 1), pose);
                 return true;
             }

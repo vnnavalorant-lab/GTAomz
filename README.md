@@ -37,7 +37,7 @@ Todas herdam de `BrawlerEntity` e usam o mesmo `BrawlerRenderer`; o que muda é 
 | Ticks em que o soco acerta | `OmzEntity.HIT_TICKS` |
 | Pés escorregando | `stride` em `tools/export_model.py` (walk 1.7 / run 2.1 blocos por ciclo) e rode o script |
 | Limite walk→run | `OnesieRenderer.WALK_RUN_SPLIT` |
-| Tamanho do modelo | `HEIGHT` em `tools/export_model.py` (1.8) e `sized()` em `ModEntities` |
+| Tamanho dos mobs | `BrawlerEntity.SCALE` (1.5 = 2,7 blocos de altura): escala hitbox, render, sombra, alcance do soco e passada de uma vez |
 
 `tools/export_model.py <fbx> <saida.bin> [altura]` regenera um `.bin` a partir do FBX (Python + numpy, sem Blender).
 A passada de walk/run agora é medida pelo deslizamento dos pés (os clipes do Mixamo são "in place"); para a Crystal deu

@@ -21,6 +21,7 @@ public class BrawlerMeleeGoal extends MeleeAttackGoal {
 
     @Override
     protected double getAttackReachSqr(LivingEntity target) {
-        return 4.0D + target.getBbWidth();
+        double reach = 2.0D * BrawlerEntity.SCALE;
+        return reach * reach + target.getBbWidth();
     }
 }
