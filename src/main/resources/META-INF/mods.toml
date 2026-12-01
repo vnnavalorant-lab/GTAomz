@@ -3,21 +3,22 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 
 [[mods]]
-modId="onesie"
-version="1.0.0"
-displayName="Omz, Crystal, Lily e Roxy"
-description='''Mobs Omz, Crystal, Lily e Roxy com modelo 3D esqueletal (Mixamo/Meshy) e animacoes idle, walk, run e attack.'''
+modId="omz"
+version="1.2.0"
+displayName="OMZ"
+authors="vnnavalorant-lab"
+description='''OMZ, Christal, Roxy and Lily fighters.'''
 
-[[dependencies.onesie]]
-modId="forge"
-mandatory=true
-versionRange="[47,)"
-ordering="NONE"
-side="BOTH"
+[[dependencies.omz]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
 
-[[dependencies.onesie]]
-modId="minecraft"
-mandatory=true
-versionRange="[1.20.1,1.21)"
-ordering="NONE"
-side="BOTH"
+[[dependencies.omz]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

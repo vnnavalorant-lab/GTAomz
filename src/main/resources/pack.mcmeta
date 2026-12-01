@@ -1,1 +1,6 @@
-{ "pack": { "description": "Onesie resources", "pack_format": 15 } }
+{
+  "pack": {
+    "description": "OMZ resources",
+    "pack_format": 15
+  }
+}

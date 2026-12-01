@@ -1,9 +1,12 @@
 .gradle/
 build/
 run/
+run-server/
 .idea/
 *.iml
 .classpath
 .project
 .settings/
-tools/__pycache__/
+bin/
+out/
+eclipse/
